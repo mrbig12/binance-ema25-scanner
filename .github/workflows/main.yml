@@ -27,14 +27,14 @@ jobs:
           python-version: '3.12'
 
       - name: Scan D1
-        if: github.event.schedule == '10 0 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '10 0 * * *'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py 1d
 
       - name: Scan W1
-        if: github.event.schedule == '20 0 * * 1'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '20 0 * * 1'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
