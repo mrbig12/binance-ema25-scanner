@@ -21,10 +21,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Test Binance API
+      - name: Test Binance API
         run: |
           python -c "import urllib.request; print(urllib.request.urlopen('https://fapi.binance.com/fapi/v1/time', timeout=20).read().decode())"
-
       - name: Scan D1
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '10 0 * * *'
         env:
