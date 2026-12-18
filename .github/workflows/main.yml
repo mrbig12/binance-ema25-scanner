@@ -2,6 +2,7 @@
 name: Binance EMA25 Scanner
 
 on:
+  workflow_dispatch:
   schedule:
     # Moi ngay 07:10 gio Viet Nam
     - cron: '10 0 * * *'
